@@ -1,5 +1,5 @@
 # 构建阶段
-FROM golang:1.24-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 LABEL maintainer="TsungWing Wong<TsungWing_Wong@outlook.com>"
 
@@ -16,7 +16,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o main .
 
 # 运行阶段
-FROM alpine:3.21
+FROM alpine:3.25
 
 # 安装时区数据
 RUN apk add --no-cache tzdata
